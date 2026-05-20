@@ -1,50 +1,151 @@
-# Welcome to your Expo app 👋
+# Лабораторна робота №6
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Тема
 
-## Get started
+Побудова авторизації та збереження персональних даних у React Native з використанням Firebase Authentication та Firestore.
 
-1. Install dependencies
+## Мета
 
-   ```bash
-   npm install
-   ```
+Набути практичних навичок інтеграції авторизації та обробки персональних даних користувача в мобільному застосунку.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+# Запуск проєкту
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Встановлення залежностей
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Запуск Expo
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Після запуску необхідно відсканувати QR-код через Expo Go.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+# Реалізований функціонал
 
-Join our community of developers creating universal apps.
+## Авторизація користувача
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+У застосунку реалізовано:
+
+- реєстрацію нового користувача через email та пароль;
+- вхід існуючого користувача;
+- вихід із системи;
+- відновлення паролю через email.
+
+---
+
+## Робота з Firebase
+
+У проєкті використано:
+
+- Firebase Authentication;
+- Firebase Firestore;
+- колекцію `users`;
+- документ користувача з ID, що дорівнює `uid`.
+
+---
+
+## Профіль користувача
+
+Після входу користувач може:
+
+- переглядати email;
+- вводити ім’я;
+- вводити вік;
+- вводити місто;
+- зберігати дані у Firestore;
+- оновлювати дані профілю.
+
+---
+
+## Захист доступу
+
+Реалізовано:
+
+- захищену навігацію через Expo Router;
+- групи маршрутів `(auth)` та `(app)`;
+- перенаправлення неавторизованого користувача на `/login`;
+- перевірку `uid` у клієнтському коді;
+- Firestore Security Rules для доступу тільки до власного документа.
+
+---
+
+## Видалення акаунта
+
+Реалізовано:
+
+- кнопку видалення акаунта;
+- підтвердження видалення;
+- повторне введення паролю;
+- повторну автентифікацію;
+- видалення документа з Firestore;
+- видалення Firebase Authentication акаунта.
+
+---
+
+# Firestore Security Rules
+
+```js
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{userId} {
+
+      allow read, write:
+      if request.auth != null
+      && request.auth.uid == userId;
+    }
+  }
+}
+```
+
+---
+
+# Використані технології
+
+- React Native
+- Expo
+- Expo Router
+- Firebase Authentication
+- Firebase Firestore
+- React Context
+- Firestore Security Rules
+
+---
+
+# Скріншоти роботи
+
+## Екран входу
+
+![Login Screen](./screenshots/login.jpg)
+
+## Екран реєстрації
+
+![Register Screen](./screenshots/register.jpg)
+
+## Відновлення паролю
+
+![Reset Password Screen](./screenshots/reset.jpg)
+
+## Профіль користувача
+
+![Profile Screen](./screenshots/profile.jpg)
+
+## Firestore users collection
+
+![Firestore Screen](./screenshots/firestore.jpg)
+
+## Firestore Rules
+
+![Rules Screen](./screenshots/rules.jpg)
+
+---
